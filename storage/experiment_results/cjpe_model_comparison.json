@@ -1,0 +1,619 @@
+{
+  "experiment": "cjpe-multi-representation-validation-comparison",
+  "dataset": "Exploration-Lab/IL-TUR",
+  "config": "cjpe",
+  "dataset_revision": "script",
+  "training_regime": "ILDC_multi",
+  "seed": 42,
+  "label_order": [
+    "REJECTED",
+    "ACCEPTED"
+  ],
+  "split_rows": {
+    "multi_train": 32305,
+    "multi_dev": 994,
+    "test": 1517
+  },
+  "usable_rows": {
+    "multi_train": 32305,
+    "multi_dev": 994,
+    "test": 1517
+  },
+  "dropped_missing_or_blank_text_or_label": {
+    "multi_train": 0,
+    "multi_dev": 0,
+    "test": 0
+  },
+  "leakage_audit": {
+    "multi_train_vs_multi_dev": {
+      "id_overlap": 0,
+      "exact_normalized_text_overlap": 0
+    },
+    "train_plus_dev_vs_test": {
+      "id_overlap": 0,
+      "exact_normalized_text_overlap": 0
+    }
+  },
+  "selection_protocol": {
+    "primary_metric": "validation macro_f1",
+    "tie_breaker": "validation accuracy",
+    "majority_class_baseline": {
+      "predicted_label": "REJECTED",
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "weighted_f1": 0.3333333333333333,
+      "confusion_matrix": [
+        [
+          497,
+          0
+        ],
+        [
+          497,
+          0
+        ]
+      ],
+      "classification_report": {
+        "REJECTED": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 497.0
+        },
+        "ACCEPTED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 497.0
+        },
+        "accuracy": 0.5,
+        "macro avg": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1-score": 0.3333333333333333,
+          "support": 994.0
+        },
+        "weighted avg": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1-score": 0.3333333333333333,
+          "support": 994.0
+        }
+      }
+    },
+    "preprocessing_fit_scope_for_selection": "multi_train only",
+    "final_fit_scope": "multi_train + multi_dev after selection",
+    "validation_candidates": [
+      {
+        "candidate": "word_unigram_sgd_alpha_1e-5",
+        "representation": "word_unigram",
+        "estimator": "SGDClassifier(log_loss)",
+        "regularization": 1e-05,
+        "class_weight": "balanced",
+        "converged_without_warning": true,
+        "convergence_warnings": [],
+        "fit_and_validation_seconds": 0.51,
+        "accuracy": 0.6569416498993964,
+        "macro_f1": 0.6551823763091369,
+        "weighted_f1": 0.6551823763091369,
+        "confusion_matrix": [
+          [
+            362,
+            135
+          ],
+          [
+            206,
+            291
+          ]
+        ],
+        "classification_report": {
+          "REJECTED": {
+            "precision": 0.6373239436619719,
+            "recall": 0.7283702213279678,
+            "f1-score": 0.67981220657277,
+            "support": 497.0
+          },
+          "ACCEPTED": {
+            "precision": 0.6830985915492958,
+            "recall": 0.5855130784708249,
+            "f1-score": 0.6305525460455038,
+            "support": 497.0
+          },
+          "accuracy": 0.6569416498993964,
+          "macro avg": {
+            "precision": 0.6602112676056338,
+            "recall": 0.6569416498993963,
+            "f1-score": 0.6551823763091369,
+            "support": 994.0
+          },
+          "weighted avg": {
+            "precision": 0.6602112676056338,
+            "recall": 0.6569416498993964,
+            "f1-score": 0.6551823763091369,
+            "support": 994.0
+          }
+        }
+      },
+      {
+        "candidate": "word_unigram_sgd_alpha_1e-4",
+        "representation": "word_unigram",
+        "estimator": "SGDClassifier(log_loss)",
+        "regularization": 0.0001,
+        "class_weight": "balanced",
+        "converged_without_warning": true,
+        "convergence_warnings": [],
+        "fit_and_validation_seconds": 0.7,
+        "accuracy": 0.6448692152917505,
+        "macro_f1": 0.6398798374706343,
+        "weighted_f1": 0.6398798374706341,
+        "confusion_matrix": [
+          [
+            379,
+            118
+          ],
+          [
+            235,
+            262
+          ]
+        ],
+        "classification_report": {
+          "REJECTED": {
+            "precision": 0.6172638436482085,
+            "recall": 0.7625754527162978,
+            "f1-score": 0.6822682268226823,
+            "support": 497.0
+          },
+          "ACCEPTED": {
+            "precision": 0.6894736842105263,
+            "recall": 0.5271629778672032,
+            "f1-score": 0.5974914481185861,
+            "support": 497.0
+          },
+          "accuracy": 0.6448692152917505,
+          "macro avg": {
+            "precision": 0.6533687639293675,
+            "recall": 0.6448692152917506,
+            "f1-score": 0.6398798374706343,
+            "support": 994.0
+          },
+          "weighted avg": {
+            "precision": 0.6533687639293674,
+            "recall": 0.6448692152917505,
+            "f1-score": 0.6398798374706341,
+            "support": 994.0
+          }
+        }
+      },
+      {
+        "candidate": "word_bigram_sgd_alpha_1e-5",
+        "representation": "word_unigram_bigram",
+        "estimator": "SGDClassifier(log_loss)",
+        "regularization": 1e-05,
+        "class_weight": "balanced",
+        "converged_without_warning": true,
+        "convergence_warnings": [],
+        "fit_and_validation_seconds": 2.4,
+        "accuracy": 0.670020120724346,
+        "macro_f1": 0.6689694385216773,
+        "weighted_f1": 0.6689694385216773,
+        "confusion_matrix": [
+          [
+            361,
+            136
+          ],
+          [
+            192,
+            305
+          ]
+        ],
+        "classification_report": {
+          "REJECTED": {
+            "precision": 0.6528028933092225,
+            "recall": 0.7263581488933601,
+            "f1-score": 0.6876190476190476,
+            "support": 497.0
+          },
+          "ACCEPTED": {
+            "precision": 0.691609977324263,
+            "recall": 0.613682092555332,
+            "f1-score": 0.650319829424307,
+            "support": 497.0
+          },
+          "accuracy": 0.670020120724346,
+          "macro avg": {
+            "precision": 0.6722064353167427,
+            "recall": 0.6700201207243461,
+            "f1-score": 0.6689694385216773,
+            "support": 994.0
+          },
+          "weighted avg": {
+            "precision": 0.6722064353167427,
+            "recall": 0.670020120724346,
+            "f1-score": 0.6689694385216773,
+            "support": 994.0
+          }
+        }
+      },
+      {
+        "candidate": "word_bigram_sgd_alpha_1e-4",
+        "representation": "word_unigram_bigram",
+        "estimator": "SGDClassifier(log_loss)",
+        "regularization": 0.0001,
+        "class_weight": "balanced",
+        "converged_without_warning": true,
+        "convergence_warnings": [],
+        "fit_and_validation_seconds": 1.63,
+        "accuracy": 0.682092555331992,
+        "macro_f1": 0.6794647813734774,
+        "weighted_f1": 0.6794647813734774,
+        "confusion_matrix": [
+          [
+            384,
+            113
+          ],
+          [
+            203,
+            294
+          ]
+        ],
+        "classification_report": {
+          "REJECTED": {
+            "precision": 0.6541737649063032,
+            "recall": 0.772635814889336,
+            "f1-score": 0.7084870848708487,
+            "support": 497.0
+          },
+          "ACCEPTED": {
+            "precision": 0.7223587223587223,
+            "recall": 0.5915492957746479,
+            "f1-score": 0.6504424778761062,
+            "support": 497.0
+          },
+          "accuracy": 0.682092555331992,
+          "macro avg": {
+            "precision": 0.6882662436325128,
+            "recall": 0.6820925553319919,
+            "f1-score": 0.6794647813734774,
+            "support": 994.0
+          },
+          "weighted avg": {
+            "precision": 0.6882662436325129,
+            "recall": 0.682092555331992,
+            "f1-score": 0.6794647813734774,
+            "support": 994.0
+          }
+        }
+      },
+      {
+        "candidate": "word_bigram_svc_c_0.5",
+        "representation": "word_unigram_bigram",
+        "estimator": "LinearSVC",
+        "regularization": 0.5,
+        "class_weight": "balanced",
+        "converged_without_warning": true,
+        "convergence_warnings": [],
+        "fit_and_validation_seconds": 5.83,
+        "accuracy": 0.6730382293762576,
+        "macro_f1": 0.6716340841889346,
+        "weighted_f1": 0.6716340841889346,
+        "confusion_matrix": [
+          [
+            367,
+            130
+          ],
+          [
+            195,
+            302
+          ]
+        ],
+        "classification_report": {
+          "REJECTED": {
+            "precision": 0.6530249110320284,
+            "recall": 0.738430583501006,
+            "f1-score": 0.6931067044381491,
+            "support": 497.0
+          },
+          "ACCEPTED": {
+            "precision": 0.6990740740740741,
+            "recall": 0.607645875251509,
+            "f1-score": 0.6501614639397201,
+            "support": 497.0
+          },
+          "accuracy": 0.6730382293762576,
+          "macro avg": {
+            "precision": 0.6760494925530512,
+            "recall": 0.6730382293762576,
+            "f1-score": 0.6716340841889346,
+            "support": 994.0
+          },
+          "weighted avg": {
+            "precision": 0.6760494925530512,
+            "recall": 0.6730382293762576,
+            "f1-score": 0.6716340841889346,
+            "support": 994.0
+          }
+        }
+      },
+      {
+        "candidate": "word_bigram_svc_c_1.0",
+        "representation": "word_unigram_bigram",
+        "estimator": "LinearSVC",
+        "regularization": 1.0,
+        "class_weight": "balanced",
+        "converged_without_warning": true,
+        "convergence_warnings": [],
+        "fit_and_validation_seconds": 7.93,
+        "accuracy": 0.6599597585513078,
+        "macro_f1": 0.6582649806334017,
+        "weighted_f1": 0.6582649806334016,
+        "confusion_matrix": [
+          [
+            363,
+            134
+          ],
+          [
+            204,
+            293
+          ]
+        ],
+        "classification_report": {
+          "REJECTED": {
+            "precision": 0.6402116402116402,
+            "recall": 0.7303822937625755,
+            "f1-score": 0.6823308270676691,
+            "support": 497.0
+          },
+          "ACCEPTED": {
+            "precision": 0.6861826697892272,
+            "recall": 0.5895372233400402,
+            "f1-score": 0.6341991341991342,
+            "support": 497.0
+          },
+          "accuracy": 0.6599597585513078,
+          "macro avg": {
+            "precision": 0.6631971550004336,
+            "recall": 0.6599597585513078,
+            "f1-score": 0.6582649806334017,
+            "support": 994.0
+          },
+          "weighted avg": {
+            "precision": 0.6631971550004337,
+            "recall": 0.6599597585513078,
+            "f1-score": 0.6582649806334016,
+            "support": 994.0
+          }
+        }
+      },
+      {
+        "candidate": "char_sgd_alpha_1e-5",
+        "representation": "char_3_4",
+        "estimator": "SGDClassifier(log_loss)",
+        "regularization": 1e-05,
+        "class_weight": "balanced",
+        "converged_without_warning": true,
+        "convergence_warnings": [],
+        "fit_and_validation_seconds": 4.43,
+        "accuracy": 0.6156941649899397,
+        "macro_f1": 0.6116043664691826,
+        "weighted_f1": 0.6116043664691826,
+        "confusion_matrix": [
+          [
+            357,
+            140
+          ],
+          [
+            242,
+            255
+          ]
+        ],
+        "classification_report": {
+          "REJECTED": {
+            "precision": 0.5959933222036727,
+            "recall": 0.7183098591549296,
+            "f1-score": 0.6514598540145985,
+            "support": 497.0
+          },
+          "ACCEPTED": {
+            "precision": 0.6455696202531646,
+            "recall": 0.5130784708249497,
+            "f1-score": 0.5717488789237668,
+            "support": 497.0
+          },
+          "accuracy": 0.6156941649899397,
+          "macro avg": {
+            "precision": 0.6207814712284186,
+            "recall": 0.6156941649899397,
+            "f1-score": 0.6116043664691826,
+            "support": 994.0
+          },
+          "weighted avg": {
+            "precision": 0.6207814712284186,
+            "recall": 0.6156941649899397,
+            "f1-score": 0.6116043664691826,
+            "support": 994.0
+          }
+        }
+      },
+      {
+        "candidate": "char_sgd_alpha_1e-4",
+        "representation": "char_3_4",
+        "estimator": "SGDClassifier(log_loss)",
+        "regularization": 0.0001,
+        "class_weight": "balanced",
+        "converged_without_warning": true,
+        "convergence_warnings": [],
+        "fit_and_validation_seconds": 3.47,
+        "accuracy": 0.6388329979879276,
+        "macro_f1": 0.631200088467497,
+        "weighted_f1": 0.631200088467497,
+        "confusion_matrix": [
+          [
+            389,
+            108
+          ],
+          [
+            251,
+            246
+          ]
+        ],
+        "classification_report": {
+          "REJECTED": {
+            "precision": 0.6078125,
+            "recall": 0.7826961770623743,
+            "f1-score": 0.6842568161829375,
+            "support": 497.0
+          },
+          "ACCEPTED": {
+            "precision": 0.6949152542372882,
+            "recall": 0.4949698189134809,
+            "f1-score": 0.5781433607520564,
+            "support": 497.0
+          },
+          "accuracy": 0.6388329979879276,
+          "macro avg": {
+            "precision": 0.6513638771186441,
+            "recall": 0.6388329979879276,
+            "f1-score": 0.631200088467497,
+            "support": 994.0
+          },
+          "weighted avg": {
+            "precision": 0.6513638771186441,
+            "recall": 0.6388329979879276,
+            "f1-score": 0.631200088467497,
+            "support": 994.0
+          }
+        }
+      }
+    ],
+    "selected_candidate": "word_bigram_sgd_alpha_1e-4",
+    "selected_validation_metrics": {
+      "candidate": "word_bigram_sgd_alpha_1e-4",
+      "representation": "word_unigram_bigram",
+      "estimator": "SGDClassifier(log_loss)",
+      "regularization": 0.0001,
+      "class_weight": "balanced",
+      "converged_without_warning": true,
+      "convergence_warnings": [],
+      "fit_and_validation_seconds": 1.63,
+      "accuracy": 0.682092555331992,
+      "macro_f1": 0.6794647813734774,
+      "weighted_f1": 0.6794647813734774,
+      "confusion_matrix": [
+        [
+          384,
+          113
+        ],
+        [
+          203,
+          294
+        ]
+      ],
+      "classification_report": {
+        "REJECTED": {
+          "precision": 0.6541737649063032,
+          "recall": 0.772635814889336,
+          "f1-score": 0.7084870848708487,
+          "support": 497.0
+        },
+        "ACCEPTED": {
+          "precision": 0.7223587223587223,
+          "recall": 0.5915492957746479,
+          "f1-score": 0.6504424778761062,
+          "support": 497.0
+        },
+        "accuracy": 0.682092555331992,
+        "macro avg": {
+          "precision": 0.6882662436325128,
+          "recall": 0.6820925553319919,
+          "f1-score": 0.6794647813734774,
+          "support": 994.0
+        },
+        "weighted avg": {
+          "precision": 0.6882662436325129,
+          "recall": 0.682092555331992,
+          "f1-score": 0.6794647813734774,
+          "support": 994.0
+        }
+      }
+    },
+    "vectorization_seconds": {
+      "word_unigram": 36.9,
+      "word_unigram_bigram": 127.84,
+      "char_3_4": 256.82
+    }
+  },
+  "selected_model": {
+    "candidate": "word_bigram_sgd_alpha_1e-4",
+    "representation": "word_unigram_bigram",
+    "estimator": "SGDClassifier(log_loss)",
+    "regularization": 0.0001,
+    "class_weight": "balanced",
+    "final_fit_converged_without_warning": true,
+    "final_fit_convergence_warnings": []
+  },
+  "test_metrics": {
+    "accuracy": 0.6374423203691496,
+    "macro_f1": 0.6343726117105937,
+    "weighted_f1": 0.6345272013552691,
+    "confusion_matrix": [
+      [
+        414,
+        341
+      ],
+      [
+        209,
+        553
+      ]
+    ],
+    "classification_report": {
+      "REJECTED": {
+        "precision": 0.6645264847512039,
+        "recall": 0.5483443708609271,
+        "f1-score": 0.6008708272859217,
+        "support": 755.0
+      },
+      "ACCEPTED": {
+        "precision": 0.6185682326621924,
+        "recall": 0.7257217847769029,
+        "f1-score": 0.6678743961352657,
+        "support": 762.0
+      },
+      "accuracy": 0.6374423203691496,
+      "macro avg": {
+        "precision": 0.6415473587066982,
+        "recall": 0.637033077818915,
+        "f1-score": 0.6343726117105937,
+        "support": 1517.0
+      },
+      "weighted avg": {
+        "precision": 0.6414413245060973,
+        "recall": 0.6374423203691496,
+        "f1-score": 0.6345272013552691,
+        "support": 1517.0
+      }
+    },
+    "bootstrap_95_percent_confidence_intervals": {
+      "method": "non-stratified bootstrap over official test examples",
+      "samples": 2000,
+      "seed": 42,
+      "confidence_level": 0.95,
+      "accuracy": [
+        0.6123928806855636,
+        0.6611733684904416
+      ],
+      "macro_f1": [
+        0.6089721493547106,
+        0.6587837606120753
+      ]
+    },
+    "class_order": [
+      "REJECTED",
+      "ACCEPTED"
+    ]
+  },
+  "comparison_caveats": [
+    "The shared official test set has prior baseline, experiment, and paper evaluations; it was not used for candidate selection.",
+    "ILDC_multi uses a larger training regime than the app's single_train baseline; results are not an architecture-only comparison.",
+    "The paper's reported XLNet+BiGRU result uses a different model and protocol; this sparse-model comparison does not establish superiority over it.",
+    "Full-judgment input may include outcome language; results describe retrospective classification, not prospective prediction."
+  ]
+}

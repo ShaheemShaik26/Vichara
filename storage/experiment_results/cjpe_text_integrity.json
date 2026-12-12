@@ -1,0 +1,405 @@
+{
+  "experiment": "cjpe-source-text-integrity-audit",
+  "dataset": "Exploration-Lab/IL-TUR",
+  "config": "cjpe",
+  "dataset_revision": "script",
+  "label_mapping": {
+    "0": "REJECTED",
+    "1": "ACCEPTED"
+  },
+  "split_quality": {
+    "expert": {
+      "row_count": 56,
+      "null_text": 0,
+      "blank_text": 0,
+      "null_label": 0,
+      "invalid_label": 0,
+      "replacement_characters": 0,
+      "non_whitespace_control_characters": 0,
+      "nul_byte_rows": 0,
+      "duplicate_id_rows": 0,
+      "label_counts": {
+        "ACCEPTED": 29,
+        "REJECTED": 27
+      },
+      "suspicious_source_pattern_occurrences": {},
+      "suspicious_source_pattern_documents": {},
+      "suspicious_source_pattern_labels": {},
+      "exact_duplicate_text_groups": 0,
+      "rows_in_exact_duplicate_groups": 0,
+      "extra_rows_in_exact_duplicate_groups": 0,
+      "max_exact_duplicate_multiplicity": 1,
+      "exact_duplicate_groups_with_label_conflict": 0
+    },
+    "multi_dev": {
+      "row_count": 994,
+      "null_text": 0,
+      "blank_text": 0,
+      "null_label": 0,
+      "invalid_label": 0,
+      "replacement_characters": 0,
+      "non_whitespace_control_characters": 0,
+      "nul_byte_rows": 0,
+      "duplicate_id_rows": 0,
+      "label_counts": {
+        "REJECTED": 497,
+        "ACCEPTED": 497
+      },
+      "suspicious_source_pattern_occurrences": {
+        "companyrt (likely court)": 21314,
+        "companystitution (likely constitution)": 2648,
+        "companyviction (likely conviction)": 313,
+        "companyld (likely could)": 4213,
+        "companynected (likely connected)": 213,
+        "companyduct (likely conduct)": 555,
+        "companytract (likely contract)": 1317
+      },
+      "suspicious_source_pattern_documents": {
+        "companyrt (likely court)": 993,
+        "companystitution (likely constitution)": 445,
+        "companyviction (likely conviction)": 116,
+        "companyld (likely could)": 825,
+        "companynected (likely connected)": 118,
+        "companyduct (likely conduct)": 224,
+        "companytract (likely contract)": 203
+      },
+      "suspicious_source_pattern_labels": {
+        "companyrt (likely court)/REJECTED": 497,
+        "companystitution (likely constitution)/REJECTED": 231,
+        "companyviction (likely conviction)/REJECTED": 61,
+        "companyld (likely could)/REJECTED": 421,
+        "companynected (likely connected)/REJECTED": 54,
+        "companyduct (likely conduct)/REJECTED": 105,
+        "companyrt (likely court)/ACCEPTED": 496,
+        "companystitution (likely constitution)/ACCEPTED": 214,
+        "companyld (likely could)/ACCEPTED": 404,
+        "companytract (likely contract)/ACCEPTED": 103,
+        "companyviction (likely conviction)/ACCEPTED": 55,
+        "companyduct (likely conduct)/ACCEPTED": 119,
+        "companynected (likely connected)/ACCEPTED": 64,
+        "companytract (likely contract)/REJECTED": 100
+      },
+      "exact_duplicate_text_groups": 0,
+      "rows_in_exact_duplicate_groups": 0,
+      "extra_rows_in_exact_duplicate_groups": 0,
+      "max_exact_duplicate_multiplicity": 1,
+      "exact_duplicate_groups_with_label_conflict": 0
+    },
+    "multi_train": {
+      "row_count": 32305,
+      "null_text": 0,
+      "blank_text": 0,
+      "null_label": 0,
+      "invalid_label": 0,
+      "replacement_characters": 0,
+      "non_whitespace_control_characters": 0,
+      "nul_byte_rows": 0,
+      "duplicate_id_rows": 0,
+      "label_counts": {
+        "REJECTED": 18920,
+        "ACCEPTED": 13385
+      },
+      "suspicious_source_pattern_occurrences": {
+        "companystitution (likely constitution)": 4969,
+        "companytract (likely contract)": 42093,
+        "companyld (likely could)": 112048,
+        "companynected (likely connected)": 7792,
+        "companyduct (likely conduct)": 16957,
+        "companyrt (likely court)": 113133,
+        "companyviction (likely conviction)": 20064
+      },
+      "suspicious_source_pattern_documents": {
+        "companystitution (likely constitution)": 1993,
+        "companytract (likely contract)": 4752,
+        "companyld (likely could)": 22094,
+        "companynected (likely connected)": 3763,
+        "companyduct (likely conduct)": 6275,
+        "companyrt (likely court)": 16074,
+        "companyviction (likely conviction)": 5591
+      },
+      "suspicious_source_pattern_labels": {
+        "companystitution (likely constitution)/REJECTED": 1248,
+        "companytract (likely contract)/REJECTED": 2802,
+        "companyld (likely could)/REJECTED": 12722,
+        "companynected (likely connected)/REJECTED": 2319,
+        "companyduct (likely conduct)/REJECTED": 3682,
+        "companyrt (likely court)/REJECTED": 9213,
+        "companyviction (likely conviction)/REJECTED": 3228,
+        "companyviction (likely conviction)/ACCEPTED": 2363,
+        "companytract (likely contract)/ACCEPTED": 1950,
+        "companyld (likely could)/ACCEPTED": 9372,
+        "companyrt (likely court)/ACCEPTED": 6861,
+        "companyduct (likely conduct)/ACCEPTED": 2593,
+        "companynected (likely connected)/ACCEPTED": 1444,
+        "companystitution (likely constitution)/ACCEPTED": 745
+      },
+      "exact_duplicate_text_groups": 642,
+      "rows_in_exact_duplicate_groups": 1295,
+      "extra_rows_in_exact_duplicate_groups": 653,
+      "max_exact_duplicate_multiplicity": 3,
+      "exact_duplicate_groups_with_label_conflict": 0
+    },
+    "single_dev": {
+      "row_count": 2511,
+      "null_text": 0,
+      "blank_text": 0,
+      "null_label": 0,
+      "invalid_label": 0,
+      "replacement_characters": 0,
+      "non_whitespace_control_characters": 0,
+      "nul_byte_rows": 0,
+      "duplicate_id_rows": 0,
+      "label_counts": {
+        "ACCEPTED": 1259,
+        "REJECTED": 1252
+      },
+      "suspicious_source_pattern_occurrences": {
+        "companyrt (likely court)": 54464,
+        "companystitution (likely constitution)": 5978,
+        "companyld (likely could)": 10622,
+        "companynected (likely connected)": 590,
+        "companyduct (likely conduct)": 1280,
+        "companytract (likely contract)": 4495,
+        "companyviction (likely conviction)": 919
+      },
+      "suspicious_source_pattern_documents": {
+        "companyrt (likely court)": 2500,
+        "companystitution (likely constitution)": 1148,
+        "companyld (likely could)": 2051,
+        "companynected (likely connected)": 325,
+        "companyduct (likely conduct)": 517,
+        "companytract (likely contract)": 531,
+        "companyviction (likely conviction)": 304
+      },
+      "suspicious_source_pattern_labels": {
+        "companyrt (likely court)/ACCEPTED": 1252,
+        "companystitution (likely constitution)/ACCEPTED": 563,
+        "companyld (likely could)/ACCEPTED": 1014,
+        "companyrt (likely court)/REJECTED": 1248,
+        "companyld (likely could)/REJECTED": 1037,
+        "companynected (likely connected)/REJECTED": 153,
+        "companyduct (likely conduct)/REJECTED": 243,
+        "companystitution (likely constitution)/REJECTED": 585,
+        "companytract (likely contract)/ACCEPTED": 265,
+        "companyviction (likely conviction)/REJECTED": 156,
+        "companynected (likely connected)/ACCEPTED": 172,
+        "companyduct (likely conduct)/ACCEPTED": 274,
+        "companyviction (likely conviction)/ACCEPTED": 148,
+        "companytract (likely contract)/REJECTED": 266
+      },
+      "exact_duplicate_text_groups": 0,
+      "rows_in_exact_duplicate_groups": 0,
+      "extra_rows_in_exact_duplicate_groups": 0,
+      "max_exact_duplicate_multiplicity": 1,
+      "exact_duplicate_groups_with_label_conflict": 0
+    },
+    "single_train": {
+      "row_count": 5082,
+      "null_text": 0,
+      "blank_text": 0,
+      "null_label": 0,
+      "invalid_label": 0,
+      "replacement_characters": 0,
+      "non_whitespace_control_characters": 0,
+      "nul_byte_rows": 0,
+      "duplicate_id_rows": 0,
+      "label_counts": {
+        "ACCEPTED": 1935,
+        "REJECTED": 3147
+      },
+      "suspicious_source_pattern_occurrences": {
+        "companyrt (likely court)": 17821,
+        "companytract (likely contract)": 9476,
+        "companyld (likely could)": 24948,
+        "companyviction (likely conviction)": 2282,
+        "companystitution (likely constitution)": 1215,
+        "companyduct (likely conduct)": 3203,
+        "companynected (likely connected)": 1547
+      },
+      "suspicious_source_pattern_documents": {
+        "companyrt (likely court)": 2745,
+        "companytract (likely contract)": 1091,
+        "companyld (likely could)": 4298,
+        "companyviction (likely conviction)": 685,
+        "companystitution (likely constitution)": 461,
+        "companyduct (likely conduct)": 1123,
+        "companynected (likely connected)": 824
+      },
+      "suspicious_source_pattern_labels": {
+        "companyrt (likely court)/ACCEPTED": 1070,
+        "companytract (likely contract)/ACCEPTED": 371,
+        "companyrt (likely court)/REJECTED": 1675,
+        "companyld (likely could)/REJECTED": 2638,
+        "companyld (likely could)/ACCEPTED": 1660,
+        "companyviction (likely conviction)/ACCEPTED": 278,
+        "companystitution (likely constitution)/ACCEPTED": 154,
+        "companyduct (likely conduct)/ACCEPTED": 428,
+        "companyviction (likely conviction)/REJECTED": 407,
+        "companynected (likely connected)/REJECTED": 527,
+        "companystitution (likely constitution)/REJECTED": 307,
+        "companyduct (likely conduct)/REJECTED": 695,
+        "companytract (likely contract)/REJECTED": 720,
+        "companynected (likely connected)/ACCEPTED": 297
+      },
+      "exact_duplicate_text_groups": 5,
+      "rows_in_exact_duplicate_groups": 10,
+      "extra_rows_in_exact_duplicate_groups": 5,
+      "max_exact_duplicate_multiplicity": 2,
+      "exact_duplicate_groups_with_label_conflict": 0
+    },
+    "test": {
+      "row_count": 1517,
+      "null_text": 0,
+      "blank_text": 0,
+      "null_label": 0,
+      "invalid_label": 0,
+      "replacement_characters": 0,
+      "non_whitespace_control_characters": 0,
+      "nul_byte_rows": 0,
+      "duplicate_id_rows": 0,
+      "label_counts": {
+        "ACCEPTED": 762,
+        "REJECTED": 755
+      },
+      "suspicious_source_pattern_occurrences": {
+        "companyrt (likely court)": 33150,
+        "companystitution (likely constitution)": 3330,
+        "companyld (likely could)": 6409,
+        "companynected (likely connected)": 377,
+        "companyduct (likely conduct)": 725,
+        "companytract (likely contract)": 3178,
+        "companyviction (likely conviction)": 606
+      },
+      "suspicious_source_pattern_documents": {
+        "companyrt (likely court)": 1507,
+        "companystitution (likely constitution)": 703,
+        "companyld (likely could)": 1226,
+        "companynected (likely connected)": 207,
+        "companyduct (likely conduct)": 293,
+        "companytract (likely contract)": 328,
+        "companyviction (likely conviction)": 188
+      },
+      "suspicious_source_pattern_labels": {
+        "companyrt (likely court)/ACCEPTED": 756,
+        "companystitution (likely constitution)/ACCEPTED": 349,
+        "companyld (likely could)/ACCEPTED": 610,
+        "companyrt (likely court)/REJECTED": 751,
+        "companyld (likely could)/REJECTED": 616,
+        "companynected (likely connected)/REJECTED": 99,
+        "companyduct (likely conduct)/REJECTED": 138,
+        "companystitution (likely constitution)/REJECTED": 354,
+        "companytract (likely contract)/ACCEPTED": 162,
+        "companyviction (likely conviction)/REJECTED": 95,
+        "companynected (likely connected)/ACCEPTED": 108,
+        "companyduct (likely conduct)/ACCEPTED": 155,
+        "companyviction (likely conviction)/ACCEPTED": 93,
+        "companytract (likely contract)/REJECTED": 166
+      },
+      "exact_duplicate_text_groups": 0,
+      "rows_in_exact_duplicate_groups": 0,
+      "extra_rows_in_exact_duplicate_groups": 0,
+      "max_exact_duplicate_multiplicity": 1,
+      "exact_duplicate_groups_with_label_conflict": 0
+    }
+  },
+  "expert_label_agreement": {
+    "annotated_row_count": 56,
+    "expert_label_counts": {
+      "expert_1": {
+        "ACCEPTED": 28,
+        "REJECTED": 28
+      },
+      "expert_2": {
+        "ACCEPTED": 26,
+        "REJECTED": 30
+      },
+      "expert_3": {
+        "ACCEPTED": 26,
+        "REJECTED": 30
+      },
+      "expert_4": {
+        "ACCEPTED": 27,
+        "REJECTED": 29
+      },
+      "expert_5": {
+        "ACCEPTED": 25,
+        "REJECTED": 31
+      }
+    },
+    "agreement_with_dataset_label": {
+      "expert_1": {
+        "matches": 49,
+        "n": 56,
+        "rate": 0.875
+      },
+      "expert_2": {
+        "matches": 47,
+        "n": 56,
+        "rate": 0.8392857142857143
+      },
+      "expert_3": {
+        "matches": 51,
+        "n": 56,
+        "rate": 0.9107142857142857
+      },
+      "expert_4": {
+        "matches": 46,
+        "n": 56,
+        "rate": 0.8214285714285714
+      },
+      "expert_5": {
+        "matches": 50,
+        "n": 56,
+        "rate": 0.8928571428571429
+      }
+    },
+    "strict_majority_vote_agreement_with_dataset_label": {
+      "matches": 51,
+      "n": 56,
+      "rate": 0.9107142857142857
+    },
+    "expert_consensus_count_distribution": {
+      "3": 3,
+      "4": 8,
+      "5": 45
+    },
+    "interpretation": "Agreement on this 56-row expert subset is a consistency check, not proof that dataset labels are correct or an estimate for other splits."
+  },
+  "cross_split_overlap": {
+    "single_train__single_dev": {
+      "id_intersection": 0,
+      "shared_id_label_conflicts": 0,
+      "exact_normalized_text_intersection": 0
+    },
+    "single_train__test": {
+      "id_intersection": 0,
+      "shared_id_label_conflicts": 0,
+      "exact_normalized_text_intersection": 0
+    },
+    "single_dev__test": {
+      "id_intersection": 1517,
+      "shared_id_label_conflicts": 0,
+      "exact_normalized_text_intersection": 1517
+    },
+    "multi_train__multi_dev": {
+      "id_intersection": 0,
+      "shared_id_label_conflicts": 0,
+      "exact_normalized_text_intersection": 0
+    },
+    "multi_train__test": {
+      "id_intersection": 0,
+      "shared_id_label_conflicts": 0,
+      "exact_normalized_text_intersection": 0
+    },
+    "multi_dev__test": {
+      "id_intersection": 0,
+      "shared_id_label_conflicts": 0,
+      "exact_normalized_text_intersection": 0
+    }
+  },
+  "suspicious_source_pattern_scope": "Heuristic token patterns found in the supplied text; replacement intent is not proven by pattern matching alone.",
+  "test_usage": {
+    "split_used_for_data_integrity_only": true,
+    "predictions_or_metrics_computed": false
+  }
+}

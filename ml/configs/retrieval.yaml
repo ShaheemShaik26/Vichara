@@ -1,0 +1,7 @@
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+reranker_model: ""
+chunk_size: 450
+chunk_overlap: 70
+rrf_k: 60
+dense_top_k: 50
+reranker_top_k: 10

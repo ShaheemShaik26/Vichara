@@ -1,0 +1,37 @@
+seed: 21
+model: xlnet-base-cased
+training_regime: ILDC_multi
+chunk_length: 512
+content_overlap: 100
+max_document_tokens: 10000
+encoder:
+  learning_rate: 0.000002
+  epochs: 3
+  batch_size: 6
+  gradient_accumulation_steps: 1
+  warmup_steps: 1000
+  checkpoint_selection: validation_macro_f1
+bigru:
+  layers: 2
+  hidden_size_per_direction: 100
+  attention: false
+  dense_size: 30
+  learning_rate: 0.001
+  batch_size: 32
+  epochs: 30
+  checkpoint_selection: validation_macro_f1
+truncation_side: left
+early_stopping_patience: 3
+validation_metric: macro_f1
+dataset:
+  repo: Exploration-Lab/IL-TUR
+  config: cjpe
+  revision: script
+  train_split: multi_train
+  validation_split: multi_dev
+  test_split: test
+artifacts:
+  model: storage/checkpoints/prediction/cjpe_xlnet_hierarchical
+  embedding_cache: storage/checkpoints/prediction/cjpe_xlnet_hierarchical/embedding_cache
+  metrics: storage/experiment_results/cjpe_xlnet_hierarchical.json
+  pilot_metrics: storage/checkpoints/prediction/cjpe_xlnet_hierarchical/pilot/pilot_metrics.json

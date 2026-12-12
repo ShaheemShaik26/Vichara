@@ -1,0 +1,74 @@
+{
+  "experiment": "cjpe-tfidf-logistic-regression",
+  "dataset": "Exploration-Lab/IL-TUR",
+  "config": "cjpe",
+  "text_column": "text",
+  "label_column": "label",
+  "seed": 42,
+  "train_rows": 5082,
+  "dev_rows": 2511,
+  "test_rows": 1517,
+  "dev_accuracy": 0.649542015133413,
+  "dev_macro_f1": 0.6455947300484242,
+  "test_accuracy": 0.6354647330257086,
+  "test_macro_f1": 0.6311538946875057,
+  "test_weighted_f1": 0.6309698954901434,
+  "test_confusion_matrix": [
+    [
+      400,
+      362
+    ],
+    [
+      191,
+      564
+    ]
+  ],
+  "test_class_order": [
+    "ACCEPTED",
+    "REJECTED"
+  ],
+  "train_label_counts": {
+    "ACCEPTED": 1935,
+    "REJECTED": 3147
+  },
+  "dev_label_counts": {
+    "ACCEPTED": 1259,
+    "REJECTED": 1252
+  },
+  "test_label_counts": {
+    "ACCEPTED": 762,
+    "REJECTED": 755
+  },
+  "test_report": {
+    "ACCEPTED": {
+      "precision": 0.676818950930626,
+      "recall": 0.5249343832020997,
+      "f1-score": 0.5912786400591279,
+      "support": 762.0
+    },
+    "REJECTED": {
+      "precision": 0.6090712742980562,
+      "recall": 0.7470198675496689,
+      "f1-score": 0.6710291493158834,
+      "support": 755.0
+    },
+    "accuracy": 0.6354647330257086,
+    "macro avg": {
+      "precision": 0.6429451126143411,
+      "recall": 0.6359771253758844,
+      "f1-score": 0.6311538946875057,
+      "support": 1517.0
+    },
+    "weighted avg": {
+      "precision": 0.6431014190535065,
+      "recall": 0.6354647330257086,
+      "f1-score": 0.6309698954901434,
+      "support": 1517.0
+    }
+  },
+  "prediction_setting": "retrospective_full_judgment",
+  "limitations": [
+    "The supplied CJPE text is a full judgment and can include outcome language; this is a retrospective benchmark, not prospective pre-judgment prediction.",
+    "Use expert split for explanation evaluation only; it is not used for classifier fitting or threshold selection."
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "repo": "Exploration-Lab/IL-TUR",
+  "configs": {
+    "cjpe": {
+      "status": "loaded",
+      "splits": {
+        "expert": {
+          "rows": 56,
+          "columns": [
+            "id",
+            "text",
+            "expert_1",
+            "expert_2",
+            "expert_3",
+            "expert_4",
+            "expert_5",
+            "label"
+          ],
+          "missing_null_or_blank": {
+            "id": 0,
+            "text": 0,
+            "expert_1": 0,
+            "expert_2": 0,
+            "expert_3": 0,
+            "expert_4": 0,
+            "expert_5": 0,
+            "label": 0
+          },
+          "duplicate_ids": 0,
+          "label_counts": {
+            "ACCEPTED": 29,
+            "REJECTED": 27
+          },
+          "text_words": {
+            "average": 3037.25,
+            "maximum": 20549
+          }
+        },
+        "single_train": {
+          "rows": 5082,
+          "columns": [
+            "id",
+            "text",
+            "expert_1",
+            "expert_2",
+            "expert_3",
+            "expert_4",
+            "expert_5",
+            "label"
+          ],
+          "missing_null_or_blank": {
+            "id": 0,
+            "text": 0,
+            "expert_1": 5082,
+            "expert_2": 5082,
+            "expert_3": 5082,
+            "expert_4": 5082,
+            "expert_5": 5082,
+            "label": 0
+          },
+          "duplicate_ids": 0,
+          "label_counts": {
+            "ACCEPTED": 1935,
+            "REJECTED": 3147
+          },
+          "text_words": {
+            "average": 4011.67,
+            "maximum": 87530
+          }
+        },
+        "single_dev": {
+          "rows": 2511,
+          "columns": [
+            "id",
+            "text",
+            "expert_1",
+            "expert_2",
+            "expert_3",
+            "expert_4",
+            "expert_5",
+            "label"
+          ],
+          "missing_null_or_blank": {
+            "id": 0,
+            "text": 0,
+            "expert_1": 2511,
+            "expert_2": 2511,
+            "expert_3": 2511,
+            "expert_4": 2511,
+            "expert_5": 2511,
+            "label": 0
+          },
+          "duplicate_ids": 0,
+          "label_counts": {
+            "ACCEPTED": 1259,
+            "REJECTED": 1252
+          },
+          "text_words": {
+            "average": 3811.51,
+            "maximum": 42198
+          }
+        },
+        "multi_train": {
+          "rows": 32305,
+          "columns": [
+            "id",
+            "text",
+            "expert_1",
+            "expert_2",
+            "expert_3",
+            "expert_4",
+            "expert_5",
+            "label"
+          ],
+          "missing_null_or_blank": {
+            "id": 0,
+            "text": 0,
+            "expert_1": 32305,
+            "expert_2": 32305,
+            "expert_3": 32305,
+            "expert_4": 32305,
+            "expert_5": 32305,
+            "label": 0
+          },
+          "duplicate_ids": 0,
+          "label_counts": {
+            "REJECTED": 18920,
+            "ACCEPTED": 13385
+          },
+          "text_words": {
+            "average": 3161.12,
+            "maximum": 412606
+          }
+        },
+        "multi_dev": {
+          "rows": 994,
+          "columns": [
+            "id",
+            "text",
+            "expert_1",
+            "expert_2",
+            "expert_3",
+            "expert_4",
+            "expert_5",
+            "label"
+          ],
+          "missing_null_or_blank": {
+            "id": 0,
+            "text": 0,
+            "expert_1": 994,
+            "expert_2": 994,
+            "expert_3": 994,
+            "expert_4": 994,
+            "expert_5": 994,
+            "label": 0
+          },
+          "duplicate_ids": 0,
+          "label_counts": {
+            "REJECTED": 497,
+            "ACCEPTED": 497
+          },
+          "text_words": {
+            "average": 3752.46,
+            "maximum": 42198
+          }
+        },
+        "test": {
+          "rows": 1517,
+          "columns": [
+            "id",
+            "text",
+            "expert_1",
+            "expert_2",
+            "expert_3",
+            "expert_4",
+            "expert_5",
+            "label"
+          ],
+          "missing_null_or_blank": {
+            "id": 0,
+            "text": 0,
+            "expert_1": 1517,
+            "expert_2": 1517,
+            "expert_3": 1517,
+            "expert_4": 1517,
+            "expert_5": 1517,
+            "label": 0
+          },
+          "duplicate_ids": 0,
+          "label_counts": {
+            "ACCEPTED": 762,
+            "REJECTED": 755
+          },
+          "text_words": {
+            "average": 3850.2,
+            "maximum": 40487
+          }
+        }
+      }
+    }
+  }
+}

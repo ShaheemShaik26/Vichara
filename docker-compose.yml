@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: vichara
+      POSTGRES_USER: vichara
+      POSTGRES_PASSWORD: vichara
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  backend:
+    build: ./backend
+    env_file: .env.example
+    environment:
+      DATABASE_URL: postgresql+psycopg://vichara:vichara@db:5432/vichara
+      MODEL_DIR: /app/storage/checkpoints
+      EXPERIMENT_RESULTS_DIR: /app/storage/experiment_results
+      DATASET_AUDIT_PATH: /app/ml/data/external/IL-TUR/audit.json
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./storage:/app/storage
+    depends_on:
+      - db
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+volumes:
+  postgres_data:

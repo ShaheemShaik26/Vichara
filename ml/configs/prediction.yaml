@@ -1,0 +1,13 @@
+seed: 42
+model: xlnet_bigru
+base_checkpoint: xlnet/xlnet-base-cased
+learning_rate: 0.00002
+epochs: 5
+batch_size: 4
+weight_decay: 0.01
+gradient_clip: 1.0
+early_stopping_patience: 2
+dataset:
+  repo: Exploration-Lab/IL-TUR
+  cjpe_config: cjpe
+  bail_config: bail

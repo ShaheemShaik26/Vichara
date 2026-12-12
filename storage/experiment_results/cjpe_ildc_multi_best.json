@@ -1,0 +1,267 @@
+{
+  "experiment": "cjpe-ildc-multi-tfidf-validation-selected",
+  "dataset": "Exploration-Lab/IL-TUR",
+  "config": "cjpe",
+  "dataset_revision": "script",
+  "training_regime": "ILDC_multi",
+  "seed": 42,
+  "split_rows": {
+    "multi_train": 32305,
+    "multi_dev": 994,
+    "test": 1517
+  },
+  "usable_rows": {
+    "multi_train": 32305,
+    "multi_dev": 994,
+    "test": 1517
+  },
+  "dropped_missing_or_blank_text_or_label": {
+    "multi_train": 0,
+    "multi_dev": 0,
+    "test": 0
+  },
+  "label_names_by_index": [
+    "REJECTED",
+    "ACCEPTED"
+  ],
+  "label_counts": {
+    "multi_train": {
+      "REJECTED": 18920,
+      "ACCEPTED": 13385
+    },
+    "multi_dev": {
+      "REJECTED": 497,
+      "ACCEPTED": 497
+    },
+    "test": {
+      "ACCEPTED": 762,
+      "REJECTED": 755
+    }
+  },
+  "leakage_audit": {
+    "multi_train_vs_multi_dev": {
+      "id_overlap": 0,
+      "exact_text_overlap_casefolded_whitespace_normalized": 0
+    },
+    "train_plus_dev_vs_test": {
+      "id_overlap": 0,
+      "exact_text_overlap_casefolded_whitespace_normalized": 0
+    }
+  },
+  "validation_selection": {
+    "primary_metric": "macro_f1",
+    "tie_breaker": "accuracy",
+    "selected_candidate": "word_unigram_sgd_logloss_alpha1e-5",
+    "selected_validation_metrics": {
+      "candidate": "word_unigram_sgd_logloss_alpha1e-5",
+      "features": "word_unigram",
+      "classifier": "class-balanced SGDClassifier(loss='log_loss')",
+      "alpha": 1e-05,
+      "max_iter": 1000,
+      "tol": 0.001,
+      "converged_without_warning": true,
+      "convergence_warnings": [],
+      "accuracy": 0.6569416498993964,
+      "macro_f1": 0.6553758996773922,
+      "weighted_f1": 0.6553758996773922,
+      "classification_report": {
+        "ACCEPTED": {
+          "precision": 0.6813953488372093,
+          "recall": 0.5895372233400402,
+          "f1-score": 0.6321467098166127,
+          "support": 497.0
+        },
+        "REJECTED": {
+          "precision": 0.6382978723404256,
+          "recall": 0.7243460764587525,
+          "f1-score": 0.6786050895381716,
+          "support": 497.0
+        },
+        "accuracy": 0.6569416498993964,
+        "macro avg": {
+          "precision": 0.6598466105888174,
+          "recall": 0.6569416498993963,
+          "f1-score": 0.6553758996773922,
+          "support": 994.0
+        },
+        "weighted avg": {
+          "precision": 0.6598466105888174,
+          "recall": 0.6569416498993964,
+          "f1-score": 0.6553758996773922,
+          "support": 994.0
+        }
+      }
+    },
+    "all_candidates": [
+      {
+        "candidate": "word_unigram_sgd_logloss_alpha1e-5",
+        "features": "word_unigram",
+        "classifier": "class-balanced SGDClassifier(loss='log_loss')",
+        "alpha": 1e-05,
+        "max_iter": 1000,
+        "tol": 0.001,
+        "converged_without_warning": true,
+        "convergence_warnings": [],
+        "accuracy": 0.6569416498993964,
+        "macro_f1": 0.6553758996773922,
+        "weighted_f1": 0.6553758996773922,
+        "classification_report": {
+          "ACCEPTED": {
+            "precision": 0.6813953488372093,
+            "recall": 0.5895372233400402,
+            "f1-score": 0.6321467098166127,
+            "support": 497.0
+          },
+          "REJECTED": {
+            "precision": 0.6382978723404256,
+            "recall": 0.7243460764587525,
+            "f1-score": 0.6786050895381716,
+            "support": 497.0
+          },
+          "accuracy": 0.6569416498993964,
+          "macro avg": {
+            "precision": 0.6598466105888174,
+            "recall": 0.6569416498993963,
+            "f1-score": 0.6553758996773922,
+            "support": 994.0
+          },
+          "weighted avg": {
+            "precision": 0.6598466105888174,
+            "recall": 0.6569416498993964,
+            "f1-score": 0.6553758996773922,
+            "support": 994.0
+          }
+        }
+      },
+      {
+        "candidate": "word_unigram_sgd_logloss_alpha1e-4",
+        "features": "word_unigram",
+        "classifier": "class-balanced SGDClassifier(loss='log_loss')",
+        "alpha": 0.0001,
+        "max_iter": 1000,
+        "tol": 0.001,
+        "converged_without_warning": true,
+        "convergence_warnings": [],
+        "accuracy": 0.6488933601609658,
+        "macro_f1": 0.6437879604672057,
+        "weighted_f1": 0.6437879604672058,
+        "classification_report": {
+          "ACCEPTED": {
+            "precision": 0.6957671957671958,
+            "recall": 0.5291750503018109,
+            "f1-score": 0.6011428571428571,
+            "support": 497.0
+          },
+          "REJECTED": {
+            "precision": 0.6201298701298701,
+            "recall": 0.7686116700201208,
+            "f1-score": 0.6864330637915543,
+            "support": 497.0
+          },
+          "accuracy": 0.6488933601609658,
+          "macro avg": {
+            "precision": 0.657948532948533,
+            "recall": 0.6488933601609659,
+            "f1-score": 0.6437879604672057,
+            "support": 994.0
+          },
+          "weighted avg": {
+            "precision": 0.657948532948533,
+            "recall": 0.6488933601609658,
+            "f1-score": 0.6437879604672058,
+            "support": 994.0
+          }
+        }
+      }
+    ]
+  },
+  "selected_model": {
+    "features": "word_unigram",
+    "classifier": "class-balanced SGDClassifier(loss='log_loss')",
+    "alpha": 1e-05,
+    "max_iter": 1000,
+    "tol": 0.001,
+    "converged_without_warning": true,
+    "convergence_warnings": [],
+    "vectorizer": {
+      "analyzer": "word",
+      "max_features": 35000,
+      "min_df": 2,
+      "sublinear_tf": true,
+      "dtype": "float32",
+      "ngram_range": [
+        1,
+        1
+      ]
+    },
+    "fit_scope": "multi_train + multi_dev after validation-based selection",
+    "training_seconds_including_candidate_comparison": 177.16
+  },
+  "test_metrics": {
+    "accuracy": 0.6222808174027686,
+    "macro_f1": 0.6202106394552473,
+    "weighted_f1": 0.6203400255769673,
+    "class_order": [
+      "ACCEPTED",
+      "REJECTED"
+    ],
+    "confusion_matrix": [
+      [
+        528,
+        234
+      ],
+      [
+        339,
+        416
+      ]
+    ],
+    "classification_report": {
+      "ACCEPTED": {
+        "precision": 0.6089965397923875,
+        "recall": 0.6929133858267716,
+        "f1-score": 0.6482504604051565,
+        "support": 762.0
+      },
+      "REJECTED": {
+        "precision": 0.64,
+        "recall": 0.5509933774834437,
+        "f1-score": 0.592170818505338,
+        "support": 755.0
+      },
+      "accuracy": 0.6222808174027686,
+      "macro avg": {
+        "precision": 0.6244982698961938,
+        "recall": 0.6219533816551077,
+        "f1-score": 0.6202106394552473,
+        "support": 1517.0
+      },
+      "weighted avg": {
+        "precision": 0.6244267391705993,
+        "recall": 0.6222808174027686,
+        "f1-score": 0.6203400255769673,
+        "support": 1517.0
+      }
+    },
+    "bootstrap_95_percent_confidence_intervals": {
+      "method": "non-stratified bootstrap over official test examples",
+      "samples": 2000,
+      "seed": 42,
+      "confidence_level": 0.95,
+      "accuracy": [
+        0.5972313777191826,
+        0.6466710613052077
+      ],
+      "macro_f1": [
+        0.5952941389478401,
+        0.6439320317625639
+      ]
+    }
+  },
+  "prediction_setting": "retrospective_full_judgment",
+  "comparison_caveats": [
+    "The existing single_train baseline used 5,082 training and 2,511 validation examples; this experiment uses the larger ILDC_multi regime and is not a controlled architecture-only comparison.",
+    "The official test set is shared with earlier baseline and paper evaluations; test metrics are descriptive and were not used for candidate selection.",
+    "The paper's reported 77.78% best ILDC_multi accuracy used hierarchical XLNet+BiGRU and its own protocol; this TF-IDF result is not directly comparable.",
+    "Full judgments may include outcome language, so this is retrospective full-document classification rather than pre-judgment prediction."
+  ]
+}

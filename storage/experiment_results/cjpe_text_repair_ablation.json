@@ -1,0 +1,183 @@
+{
+  "experiment": "cjpe-exact-token-repair-ablation",
+  "dataset": "Exploration-Lab/IL-TUR",
+  "config": "cjpe",
+  "dataset_revision": "script",
+  "splits": {
+    "train": "multi_train",
+    "validation": "multi_dev",
+    "train_rows": 32305,
+    "validation_rows": 994,
+    "id_overlap": 0,
+    "exact_normalized_text_overlap": 0
+  },
+  "test_usage": {
+    "official_test_split_loaded_or_read": false,
+    "predictions_or_metrics_computed": false,
+    "used_for_selection": false
+  },
+  "source_trace": {
+    "vichara_preprocessing": "Repository search found no transformation that creates these company-prefixed tokens.",
+    "dataset_builder": "The inspected IL-TUR builder yields row['text'] unchanged; the corruption is already present in the supplied text. Its upstream creation step is not identified."
+  },
+  "repair_hypotheses": {
+    "companyrt": "court",
+    "companystitution": "constitution",
+    "companyviction": "conviction",
+    "companytract": "contract",
+    "companyld": "could",
+    "companynected": "connected",
+    "companyduct": "conduct"
+  },
+  "repair_scope": "Case-insensitive exact whole-token replacements only; no global substring substitutions, stemming, or other text normalization.",
+  "repair_counts": {
+    "multi_train": {
+      "changed_document_count": 26999,
+      "token_occurrences_repaired": {
+        "companyrt": 113133,
+        "companystitution": 4969,
+        "companyviction": 20064,
+        "companytract": 42093,
+        "companyld": 112048,
+        "companynected": 7792,
+        "companyduct": 16957
+      },
+      "total_token_occurrences_repaired": 317056
+    },
+    "multi_dev": {
+      "changed_document_count": 994,
+      "token_occurrences_repaired": {
+        "companyrt": 21314,
+        "companystitution": 2648,
+        "companyviction": 313,
+        "companytract": 1317,
+        "companyld": 4213,
+        "companynected": 213,
+        "companyduct": 555
+      },
+      "total_token_occurrences_repaired": 30573
+    }
+  },
+  "model": {
+    "vectorizer": {
+      "type": "word TF-IDF",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "max_features": 50000,
+      "min_df": 2,
+      "sublinear_tf": true,
+      "fit_scope": "multi_train independently within each arm"
+    },
+    "classifier": {
+      "type": "LogisticRegression",
+      "C": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 2000,
+      "seed": 42
+    },
+    "class_order": [
+      "REJECTED",
+      "ACCEPTED"
+    ]
+  },
+  "results": {
+    "raw": {
+      "accuracy": 0.6830985915492958,
+      "macro_f1": 0.6826099957932723,
+      "weighted_f1": 0.6826099957932723,
+      "confusion_matrix": [
+        [
+          359,
+          138
+        ],
+        [
+          177,
+          320
+        ]
+      ],
+      "classification_report": {
+        "REJECTED": {
+          "precision": 0.6697761194029851,
+          "recall": 0.7223340040241448,
+          "f1-score": 0.6950629235237173,
+          "support": 497.0
+        },
+        "ACCEPTED": {
+          "precision": 0.6986899563318777,
+          "recall": 0.6438631790744467,
+          "f1-score": 0.6701570680628273,
+          "support": 497.0
+        },
+        "accuracy": 0.6830985915492958,
+        "macro avg": {
+          "precision": 0.6842330378674314,
+          "recall": 0.6830985915492958,
+          "f1-score": 0.6826099957932723,
+          "support": 994.0
+        },
+        "weighted avg": {
+          "precision": 0.6842330378674314,
+          "recall": 0.6830985915492958,
+          "f1-score": 0.6826099957932723,
+          "support": 994.0
+        }
+      },
+      "vocabulary_size": 50000
+    },
+    "exact_token_repair": {
+      "accuracy": 0.6961770623742455,
+      "macro_f1": 0.6928143099813757,
+      "weighted_f1": 0.6928143099813757,
+      "confusion_matrix": [
+        [
+          398,
+          99
+        ],
+        [
+          203,
+          294
+        ]
+      ],
+      "classification_report": {
+        "REJECTED": {
+          "precision": 0.6622296173044925,
+          "recall": 0.8008048289738431,
+          "f1-score": 0.7249544626593807,
+          "support": 497.0
+        },
+        "ACCEPTED": {
+          "precision": 0.7480916030534351,
+          "recall": 0.5915492957746479,
+          "f1-score": 0.6606741573033708,
+          "support": 497.0
+        },
+        "accuracy": 0.6961770623742455,
+        "macro avg": {
+          "precision": 0.7051606101789638,
+          "recall": 0.6961770623742455,
+          "f1-score": 0.6928143099813757,
+          "support": 994.0
+        },
+        "weighted avg": {
+          "precision": 0.7051606101789638,
+          "recall": 0.6961770623742455,
+          "f1-score": 0.6928143099813757,
+          "support": 994.0
+        }
+      },
+      "vocabulary_size": 50000
+    }
+  },
+  "limitations": [
+    "The seven replacement mappings are lexical hypotheses, not confirmed source intent.",
+    "A validation ablation does not establish an independent generalization gain.",
+    "The model, threshold, checkpoint, and application default are unchanged."
+  ],
+  "delta_repaired_minus_raw": {
+    "accuracy": 0.013078470824949728,
+    "macro_f1": 0.010204314188103414,
+    "weighted_f1": 0.010204314188103414
+  }
+}

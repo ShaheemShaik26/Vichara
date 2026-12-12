@@ -1,0 +1,352 @@
+{
+  "experiment": "cjpe-validation-selected-strong-sparse",
+  "dataset": "Exploration-Lab/IL-TUR",
+  "config": "cjpe",
+  "dataset_revision": "script",
+  "training_regime": "ILDC_multi",
+  "seed": 42,
+  "label_order": [
+    "REJECTED",
+    "ACCEPTED"
+  ],
+  "split_rows": {
+    "multi_train": 32305,
+    "multi_dev": 994,
+    "test": 1517
+  },
+  "usable_rows": {
+    "multi_train": 32305,
+    "multi_dev": 994,
+    "test": 1517
+  },
+  "dropped_missing_or_blank_text_or_label": {
+    "multi_train": 0,
+    "multi_dev": 0,
+    "test": 0
+  },
+  "leakage_audit": {
+    "multi_train_vs_multi_dev": {
+      "id_overlap": 0,
+      "exact_normalized_text_overlap": 0
+    },
+    "train_plus_dev_vs_test": {
+      "id_overlap": 0,
+      "exact_normalized_text_overlap": 0
+    }
+  },
+  "selection_protocol": {
+    "primary_metric": "validation macro_f1",
+    "tie_breaker": "validation accuracy",
+    "preprocessing_fit_scope": "multi_train only",
+    "final_fit_scope": "multi_train + multi_dev after selection",
+    "candidates": [
+      {
+        "candidate": "word_unigram_bigram_logistic_c1",
+        "preprocessing": "raw",
+        "representation": "word",
+        "model": "word_logistic_c1",
+        "converged_without_warning": true,
+        "convergence_warnings": [],
+        "accuracy": 0.6941649899396378,
+        "macro_f1": 0.6920693928128872,
+        "weighted_f1": 0.6920693928128873,
+        "confusion_matrix": [
+          [
+            386,
+            111
+          ],
+          [
+            193,
+            304
+          ]
+        ],
+        "classification_report": {
+          "REJECTED": {
+            "precision": 0.6666666666666666,
+            "recall": 0.7766599597585513,
+            "f1-score": 0.7174721189591078,
+            "support": 497.0
+          },
+          "ACCEPTED": {
+            "precision": 0.7325301204819277,
+            "recall": 0.6116700201207244,
+            "f1-score": 0.6666666666666666,
+            "support": 497.0
+          },
+          "accuracy": 0.6941649899396378,
+          "macro avg": {
+            "precision": 0.6995983935742971,
+            "recall": 0.6941649899396378,
+            "f1-score": 0.6920693928128872,
+            "support": 994.0
+          },
+          "weighted avg": {
+            "precision": 0.6995983935742971,
+            "recall": 0.6941649899396378,
+            "f1-score": 0.6920693928128873,
+            "support": 994.0
+          }
+        }
+      },
+      {
+        "candidate": "word_unigram_bigram_logistic_c05",
+        "preprocessing": "raw",
+        "representation": "word",
+        "model": "word_logistic_c05",
+        "converged_without_warning": true,
+        "convergence_warnings": [],
+        "accuracy": 0.6861167002012073,
+        "macro_f1": 0.6832843137254903,
+        "weighted_f1": 0.6832843137254901,
+        "confusion_matrix": [
+          [
+            388,
+            109
+          ],
+          [
+            203,
+            294
+          ]
+        ],
+        "classification_report": {
+          "REJECTED": {
+            "precision": 0.6565143824027073,
+            "recall": 0.7806841046277666,
+            "f1-score": 0.7132352941176471,
+            "support": 497.0
+          },
+          "ACCEPTED": {
+            "precision": 0.7295285359801489,
+            "recall": 0.5915492957746479,
+            "f1-score": 0.6533333333333333,
+            "support": 497.0
+          },
+          "accuracy": 0.6861167002012073,
+          "macro avg": {
+            "precision": 0.6930214591914281,
+            "recall": 0.6861167002012072,
+            "f1-score": 0.6832843137254903,
+            "support": 994.0
+          },
+          "weighted avg": {
+            "precision": 0.6930214591914281,
+            "recall": 0.6861167002012073,
+            "f1-score": 0.6832843137254901,
+            "support": 994.0
+          }
+        }
+      },
+      {
+        "candidate": "word_unigram_bigram_linear_svc_c1",
+        "preprocessing": "raw",
+        "representation": "word",
+        "model": "word_linear_svc_c1",
+        "converged_without_warning": true,
+        "convergence_warnings": [],
+        "accuracy": 0.6800804828973843,
+        "macro_f1": 0.6785762223767862,
+        "weighted_f1": 0.678576222376786,
+        "confusion_matrix": [
+          [
+            372,
+            125
+          ],
+          [
+            193,
+            304
+          ]
+        ],
+        "classification_report": {
+          "REJECTED": {
+            "precision": 0.6584070796460177,
+            "recall": 0.7484909456740443,
+            "f1-score": 0.7005649717514124,
+            "support": 497.0
+          },
+          "ACCEPTED": {
+            "precision": 0.7086247086247086,
+            "recall": 0.6116700201207244,
+            "f1-score": 0.6565874730021598,
+            "support": 497.0
+          },
+          "accuracy": 0.6800804828973843,
+          "macro avg": {
+            "precision": 0.6835158941353632,
+            "recall": 0.6800804828973843,
+            "f1-score": 0.6785762223767862,
+            "support": 994.0
+          },
+          "weighted avg": {
+            "precision": 0.6835158941353632,
+            "recall": 0.6800804828973843,
+            "f1-score": 0.678576222376786,
+            "support": 994.0
+          }
+        }
+      },
+      {
+        "candidate": "repaired_word_logistic_c1",
+        "preprocessing": "repaired",
+        "representation": "word",
+        "model": "word_logistic_c1",
+        "converged_without_warning": true,
+        "convergence_warnings": [],
+        "accuracy": 0.6901408450704225,
+        "macro_f1": 0.6865765765765766,
+        "weighted_f1": 0.6865765765765766,
+        "confusion_matrix": [
+          [
+            396,
+            101
+          ],
+          [
+            207,
+            290
+          ]
+        ],
+        "classification_report": {
+          "REJECTED": {
+            "precision": 0.6567164179104478,
+            "recall": 0.7967806841046278,
+            "f1-score": 0.72,
+            "support": 497.0
+          },
+          "ACCEPTED": {
+            "precision": 0.7416879795396419,
+            "recall": 0.5835010060362174,
+            "f1-score": 0.6531531531531531,
+            "support": 497.0
+          },
+          "accuracy": 0.6901408450704225,
+          "macro avg": {
+            "precision": 0.6992021987250449,
+            "recall": 0.6901408450704225,
+            "f1-score": 0.6865765765765766,
+            "support": 994.0
+          },
+          "weighted avg": {
+            "precision": 0.6992021987250449,
+            "recall": 0.6901408450704225,
+            "f1-score": 0.6865765765765766,
+            "support": 994.0
+          }
+        }
+      }
+    ],
+    "selected_candidate": "word_unigram_bigram_logistic_c1",
+    "selected_validation_metrics": {
+      "candidate": "word_unigram_bigram_logistic_c1",
+      "preprocessing": "raw",
+      "representation": "word",
+      "model": "word_logistic_c1",
+      "converged_without_warning": true,
+      "convergence_warnings": [],
+      "accuracy": 0.6941649899396378,
+      "macro_f1": 0.6920693928128872,
+      "weighted_f1": 0.6920693928128873,
+      "confusion_matrix": [
+        [
+          386,
+          111
+        ],
+        [
+          193,
+          304
+        ]
+      ],
+      "classification_report": {
+        "REJECTED": {
+          "precision": 0.6666666666666666,
+          "recall": 0.7766599597585513,
+          "f1-score": 0.7174721189591078,
+          "support": 497.0
+        },
+        "ACCEPTED": {
+          "precision": 0.7325301204819277,
+          "recall": 0.6116700201207244,
+          "f1-score": 0.6666666666666666,
+          "support": 497.0
+        },
+        "accuracy": 0.6941649899396378,
+        "macro avg": {
+          "precision": 0.6995983935742971,
+          "recall": 0.6941649899396378,
+          "f1-score": 0.6920693928128872,
+          "support": 994.0
+        },
+        "weighted avg": {
+          "precision": 0.6995983935742971,
+          "recall": 0.6941649899396378,
+          "f1-score": 0.6920693928128873,
+          "support": 994.0
+        }
+      }
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.6585365853658537,
+    "macro_f1": 0.6558107876082317,
+    "weighted_f1": 0.655952125269738,
+    "confusion_matrix": [
+      [
+        432,
+        323
+      ],
+      [
+        195,
+        567
+      ]
+    ],
+    "classification_report": {
+      "REJECTED": {
+        "precision": 0.6889952153110048,
+        "recall": 0.5721854304635762,
+        "f1-score": 0.6251808972503617,
+        "support": 755.0
+      },
+      "ACCEPTED": {
+        "precision": 0.6370786516853932,
+        "recall": 0.7440944881889764,
+        "f1-score": 0.6864406779661016,
+        "support": 762.0
+      },
+      "accuracy": 0.6585365853658537,
+      "macro avg": {
+        "precision": 0.663036933498199,
+        "recall": 0.6581399593262762,
+        "f1-score": 0.6558107876082317,
+        "support": 1517.0
+      },
+      "weighted avg": {
+        "precision": 0.6629171523692012,
+        "recall": 0.6585365853658537,
+        "f1-score": 0.655952125269738,
+        "support": 1517.0
+      }
+    },
+    "bootstrap_95_percent_confidence_intervals": {
+      "method": "non-stratified bootstrap over official test examples",
+      "samples": 2000,
+      "seed": 42,
+      "confidence_level": 0.95,
+      "accuracy": [
+        0.6348055372445617,
+        0.6822676334871457
+      ],
+      "macro_f1": [
+        0.6320658621377068,
+        0.6800837205415338
+      ]
+    },
+    "class_order": [
+      "REJECTED",
+      "ACCEPTED"
+    ]
+  },
+  "limitations": [
+    "Full judgment text may contain outcome language and remains retrospective.",
+    "Exact source-token repair is a heuristic ablation, not proven upstream data correction.",
+    "A local CPU-only sparse benchmark may not match a paper GPU transformer architecture.",
+    "Candidate selection used only multi_dev; test was read once after selection."
+  ]
+}
