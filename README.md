@@ -80,6 +80,8 @@ python ml\scripts\train_cjpe_xlnet.py --smoke-test
 
 Full XLNet+BiGRU training requires a CUDA-capable GPU and substantial compute. The local CPU-only environment has not run that benchmark. See [`docs/model_documentation.md`](docs/model_documentation.md) for experiments, splits, validation protocols, and known limitations.
 
+For a step-by-step Colab/Kaggle GPU workflow, open [`notebooks/cjpe_xlnet_bigru_gpu_training.ipynb`](notebooks/cjpe_xlnet_bigru_gpu_training.ipynb) or [launch it directly in Colab](https://colab.research.google.com/github/ShaheemShaik26/Vichara/blob/main/notebooks/cjpe_xlnet_bigru_gpu_training.ipynb). The exported transformer checkpoint still needs a backend inference adapter before it can be used by the app.
+
 ## Tests
 
 From the project root:
